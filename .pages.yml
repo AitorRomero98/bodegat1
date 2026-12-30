@@ -1,0 +1,45 @@
+media:
+  - name: images
+    label: Photos
+    input: src/assets/uploads
+    output: ../../assets/uploads
+    categories: [image]
+  - name: files
+    label: Menu PDF
+    input: public/files
+    output: /files
+    extensions: [pdf]
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, published]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: published, label: Published, type: boolean }
+      - { name: cover, label: Cover photo, type: image, options: { media: images } }
+      - { name: body, label: Text, type: rich-text, options: { media: images } }
+  - name: info
+    label: Menu, hours and notices
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Restaurant name, type: string, required: true }
+      - { name: intro, label: Introduction, type: text }
+      - { name: notice, label: "Notice (holiday closures, etc.)", type: string }
+      - { name: menu, label: Menu PDF, type: file, options: { media: files } }
+      - { name: address, label: Address, type: string }
+      - { name: phone, label: Phone, type: string }
+      - name: hours
+        label: Hours
+        type: object
+        list: true
+        fields:
+          - { name: days, label: Days, type: string }
+          - { name: time, label: Time, type: string }

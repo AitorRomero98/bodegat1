@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const posts = (await getCollection('posts', (p) => p.data.published))
+  .sort((a, b) => b.data.date - a.data.date);
+---
+<Base title="News">
+  <h1>News</h1>
+  {posts.length === 0 && <p>No posts yet.</p>}
+  {posts.map((p) => <h2><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>)}
+</Base>

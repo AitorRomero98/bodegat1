@@ -1,0 +1,9 @@
+{
+  "name": "Your Restaurant",
+  "intro": "A short line about the food and the room.",
+  "notice": "",
+  "menu": "",
+  "address": "Street address",
+  "phone": "Phone number",
+  "hours": [{ "days": "Tuesday to Sunday", "time": "17:00 to 22:00" }]
+}
