@@ -1,9 +1,13 @@
 {
-  "name": "Your Restaurant",
+  "name": "Your fdsafdsf",
   "intro": "A short line about the food and the room.",
-  "notice": "",
-  "menu": "",
+  "menu": "/files/Menu_15_0ct_2026.pdf",
   "address": "Street address",
   "phone": "Phone number",
-  "hours": [{ "days": "Tuesday to Sunday", "time": "17:00 to 22:00" }]
+  "hours": [
+    {
+      "days": "Tuesday to Sunday",
+      "time": "17:00 to 22:00"
+    }
+  ]
 }
