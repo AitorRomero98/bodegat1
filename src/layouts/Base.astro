@@ -1,42 +1,126 @@
 ---
-import site from '../data/site.json';
+import site from "../data/site.json";
 const { title } = Astro.props;
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title ? `${title} | ${site.name}` : site.name}</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Young+Serif&display=swap" />
-</head>
-<body>
-  <header>
-    <a class="brand" href="/">{site.name}</a>
-    <nav><a href="/blog/">News</a><a href="/#reserve">Reserve a table</a></nav>
-  </header>
-  {site.notice && <p class="notice">{site.notice}</p>}
-  <main><slot /></main>
-  <footer><p>{site.address}</p><p>{site.phone}</p></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Young+Serif&display=swap"
+    />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        {site.name}
+      </a>
+      <nav>
+        <a href="/blog/">News</a>
+        <a href="/#reserve">Reserve a table</a>
+      </nav>
+    </header>
+    {site.notice && <p class="notice">{site.notice}</p>}
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>{site.address}</p>
+      <p>{site.phone}</p>
+    </footer>
+  </body>
 </html>
 <style is:global>
-  :root { --green: #153d32; --paper: #f3f6f1; --ink: #17201c; --mustard: #e2a826; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 'Instrument Sans', sans-serif; }
-  h1, h2 { font-family: 'Young Serif', serif; font-weight: 400; line-height: 1.15; }
-  h1 { font-size: clamp(2.5rem, 8vw, 5rem); margin: 0 0 1rem; }
-  a { color: inherit; }
-  img { max-width: 100%; height: auto; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.25rem 6vw; background: var(--green); color: var(--paper); }
-  .brand { font-family: 'Young Serif', serif; text-decoration: none; }
-  nav { display: flex; gap: 1.5rem; }
-  .notice { margin: 0; padding: .75rem 6vw; background: var(--mustard); }
-  main, footer { padding: 3rem 6vw; max-width: 60rem; }
-  .button { display: inline-block; padding: .8rem 1.4rem; background: var(--green); color: var(--paper); text-decoration: none; }
-  section { margin-top: 4rem; }
-  dl { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .25rem 2rem; }
-  dd { margin: 0; }
-  iframe { display: block; width: 100%; border: 0; }
-  footer p { margin: 0; }
+  :root {
+    --green: #153d32;
+    --paper: #f3f6f1;
+    --ink: #17201c;
+    --mustard: #e2a826;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font:
+      1.05rem/1.6 "Instrument Sans",
+      sans-serif;
+  }
+  h1,
+  h2 {
+    font-family: "Young Serif", serif;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    margin: 0 0 1rem;
+  }
+  a {
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 6vw;
+    background: var(--green);
+    color: var(--paper);
+  }
+  .brand {
+    font-family: "Young Serif", serif;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .notice {
+    margin: 0;
+    padding: 0.75rem 6vw;
+    background: var(--mustard);
+  }
+  main,
+  footer {
+    padding: 3rem 6vw;
+    max-width: 60rem;
+  }
+  .button {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    background: var(--green);
+    color: var(--paper);
+    text-decoration: none;
+  }
+  section {
+    margin-top: 4rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0.25rem 2rem;
+  }
+  dd {
+    margin: 0;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+  footer p {
+    margin: 0;
+  }
 </style>

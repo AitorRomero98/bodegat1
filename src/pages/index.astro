@@ -1,20 +1,39 @@
 ---
-import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
-import { RESERVATION_URL, RESERVATION_HEIGHT } from '../config.js';
+import Base from "../layouts/Base.astro";
+import site from "../data/site.json";
+import { RESERVATION_URL, RESERVATION_HEIGHT } from "../config.js";
 ---
+
 <Base>
   <h1>{site.name}</h1>
   <p>{site.intro}</p>
-  {site.menu && <a class="button" href={encodeURI(site.menu)}>View menu (PDF)</a>}
+  {site.menu && (
+    <a class="button" href={encodeURI(site.menu)}>
+      View menu (PDF)
+    </a>
+  )}
   <section>
     <h2>Hours</h2>
-    <dl>{(site.hours ?? []).map((h) => <><dt>{h.days}</dt><dd>{h.time}</dd></>)}</dl>
+    <dl>
+      {(site.hours ?? []).map((h) => (
+        <>
+          <dt>{h.days}</dt>
+          <dd>{h.time}</dd>
+        </>
+      ))}
+    </dl>
   </section>
   <section id="reserve">
     <h2>Reserve a table</h2>
-    {RESERVATION_URL
-      ? <iframe src={RESERVATION_URL} height={RESERVATION_HEIGHT} title="Reservations" loading="lazy"></iframe>
-      : <p>Call us to book a table.</p>}
+    {RESERVATION_URL ? (
+      <iframe
+        src={RESERVATION_URL}
+        height={RESERVATION_HEIGHT}
+        title="Reservations"
+        loading="lazy"
+      ></iframe>
+    ) : (
+      <p>Call us to book a table.</p>
+    )}
   </section>
 </Base>
